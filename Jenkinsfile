@@ -18,10 +18,10 @@ pipeline {
             }
         }
 
-        stage('Run Container') {
+        stage('Deploy to Kubernetes') {
             steps {
-                bat 'docker rm -f am-dip-container || exit 0'
-                bat 'docker run -d -p 5000:5000 --name am-dip-container am-dip-app'
+                bat 'kubectl apply -f k8s/deployment.yaml'
+                bat 'kubectl apply -f k8s/service.yaml'
             }
         }
     }
