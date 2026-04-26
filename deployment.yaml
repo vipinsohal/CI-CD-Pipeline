@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: am-dip
-        image: am-dip-app
-        imagePullPolicy: IfNotPresent
+        image: am-dip-app:latest
+        imagePullPolicy: Never
         ports:
         - containerPort: 5000

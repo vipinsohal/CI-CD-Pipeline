@@ -11,17 +11,16 @@ pipeline {
         }
 
         stage('Build Docker Image') {
-            steps {
-                dir('app') {
-                    bat 'docker build -t am-dip-app .'
-                }
-            }
-        }
+    steps {
+        bat 'docker build -t am-dip-app .'
+    }
+}
+
 
         stage('Deploy to Kubernetes') {
             steps {
-                bat 'kubectl apply -f k8s/deployment.yaml'
-                bat 'kubectl apply -f k8s/service.yaml'
+                bat 'kubectl apply -f deployment.yaml'
+                bat 'kubectl apply -f service.yaml'
             }
         }
     }
